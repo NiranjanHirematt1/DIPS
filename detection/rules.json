@@ -1,0 +1,34 @@
+{
+  "rules": [
+    {
+      "id": "SSH_BRUTE_FORCE",
+      "name": "SSH Brute Force Detection",
+      "priority": 100,
+      "dst_ports": [22],
+      "protocol": "TCP",
+      "ac_patterns": ["SSH-2.0"],
+      "action": "DIVERT",
+      "tags": ["ssh", "brute-force"]
+    },
+    {
+      "id": "SQL_INJECTION",
+      "name": "SQL Injection Attempt",
+      "priority": 90,
+      "protocol": "TCP",
+      "regexes": ["(?i)union\\s+select", "(?i)or\\s+1\\s*=\\s*1"],
+      "action": "DIVERT",
+      "tags": ["web", "sql-injection"]
+    },
+    {
+      "id": "PHP_SHELL",
+      "name": "PHP Shell Upload",
+      "priority": 95,
+      "protocol": "TCP",
+      "dst_ports": [80, 443],
+      "ac_patterns": ["<?php", "eval("],
+      "regexes": ["eval\\s*\\(", "base64_decode"],
+      "action": "DIVERT",
+      "tags": ["web", "shell"]
+    }
+  ]
+}

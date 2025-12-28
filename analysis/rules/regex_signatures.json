@@ -1,0 +1,6 @@
+{
+  "sigs": [
+    {"id":"A1","name":"php_eval_base64","pattern":"(?:base64_decode|eval\\()"},
+    {"id":"A2","name":"sql_union","pattern":"UNION\\s+(?:ALL\\s+)?SELECT"}
+  ]
+}
